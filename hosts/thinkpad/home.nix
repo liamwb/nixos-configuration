@@ -1,4 +1,4 @@
-{pkgs, laptop-background, ... }:
+{ pkgs, laptop-background, ... }:
 
 {
   imports = [
@@ -9,14 +9,10 @@
     steam
     chromium
   ];
-  
-  wayland.windowManager.hyprland.settings = {
-    monitor =[
-    "eDP-1,1920x1080@60,0x0,1"
-    " , preferred, auto, 1"  # add other monitors to the right at default res
-    ];
 
-  };
+  # monitor config for hyprland
+
+  home.file.".config/hypr/monitors.lua".source = ./lua/monitors.lua;
 
   stylix = {
     targets = {
@@ -28,8 +24,8 @@
   services.hyprpaper = {
     enable = true;
     settings = {
-      preload = ["${laptop-background}"];
-      wallpaper = [ "eDP-1,${laptop-background}"];
+      preload = [ "${laptop-background}" ];
+      wallpaper = [ "eDP-1,${laptop-background}" ];
     };
   };
 
