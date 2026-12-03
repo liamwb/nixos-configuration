@@ -104,7 +104,7 @@
     bat # cat but with colours
     dust # disk usage terminal utility
     # ncspot  # terminal spotify client (requires premium)
-    porsmo # terminal pomodoro timer
+    pom # terminal pomodoro timer
     wiki-tui # wikipedia tui
     tldr # tldr for man pages
     obs-studio
