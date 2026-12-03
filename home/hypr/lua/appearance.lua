@@ -2,8 +2,6 @@ hl.config({
 	animations = {
 		enabled = true,
 	},
-})
-hl.config({
 	decoration = {
 		active_opacity = 1.0,
 		inactive_opacity = 1.0,
@@ -19,14 +17,6 @@ hl.config({
 			enabled = true,
 		},
 	},
-})
-hl.config({
-	dwindle = {
-		preserve_split = true,
-		special_scale_factor = 0.8,
-	},
-})
-hl.config({
 	general = {
 		allow_tearing = false,
 		border_size = 2,
@@ -39,8 +29,6 @@ hl.config({
 		layout = "dwindle",
 		resize_on_border = true,
 	},
-})
-hl.config({
 	group = {
 		col = {
 			border_active = "rgb(7fbbb3)",
@@ -55,8 +43,6 @@ hl.config({
 			text_color = "rgb(d3c6aa)",
 		},
 	},
-})
-hl.config({
 	misc = {
 		background_color = "rgb(2d353b)",
 		disable_hyprland_logo = true,

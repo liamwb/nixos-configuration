@@ -17,6 +17,7 @@
   home.file.".config/hypr/input.lua".source = ./lua/input.lua;
   # Monitor config must be set per-host in hosts/__/home.nix
   home.file.".config/hypr/windowrules.lua".source = ./lua/windowrules.lua;
+  home.file.".config/hypr/workspacerules.lua".source = ./lua/workspacerules.lua;
   home.file.".config/hypr/xwayland.lua".source = ./lua/xwayland.lua;
 
   programs.hyprlock.enable = true;
