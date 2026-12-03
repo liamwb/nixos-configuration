@@ -70,37 +70,36 @@
     # chromium  # I don't want this on the phd machine because ubuntu sucks
     zotero
     # sage
-    pear-desktop
+    pear-desktop # youtube music
     vscode
     ookla-speedtest # cli speedtest
     packet # quick share client
     fish # friendly shell
-    # nerd-fonts.monaspace # nerd fonts for pretty shell
-    # nerd-fonts.hack
-    # nerd-fonts.jetbrains-mono
     starship # terminal customisation
     foot # terminal emulator
-    #  steam don't include in phd machine so move to per-machine
+    lsd # ls with icons
+    fzf
+
     vesktop # discord
+
     fastfetch
     pokeget-rs # important for drip
-    lsd # ls with icons
+
+    # messaging
     teams-for-linux
+    zoom-us
     signal-desktop
+    slack
+
     onedrive
     openvpn
-    android-studio
+    # android-studio
     texliveFull
     # inkscape # required for including svgs in latex documents
-    cava # music visualisation
-    nvtopPackages.full # gpu utilisation info
-    fzf
     xclip
     wl-clipboard
     vlc
-    slack
     jellyfin-media-player
-    zoom-us
     yazi # terminal file manager
     bat # cat but with colours
     dust # disk usage terminal utility
@@ -111,14 +110,17 @@
     obs-studio
     zathura # pdf viewer
     pdfarranger
+
     base16-schemes # collection of colour schemes
+
     bottom # perfomance info
-    warp-terminal # grant's malware
+    btop # perfomance info
+    nvtopPackages.full # gpu utilisation info
+
     smassh # monkeytype tui
     libreoffice-qt # libreoffice that doesn't look like shite
     scribus
     telegram-desktop
-    easyeffects
     calibre # ebooks
 
     # photography
