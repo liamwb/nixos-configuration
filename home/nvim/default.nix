@@ -208,6 +208,9 @@
 
       # Set highlight on search, but clear on pressing <Esc> in normal mode
       hlsearch = true;
+
+      spelllang = "en_au";
+
     };
 
     # [[ Basic Keymaps ]]
@@ -294,6 +297,13 @@
             vim.highlight.on_yank()
           end
         '';
+      }
+      {
+        command = "setlocal spell";
+        event = [ "FileType" ];
+        pattern = [
+          "tex"
+        ];
       }
     ];
 
