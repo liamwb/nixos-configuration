@@ -87,9 +87,6 @@
     variant = "";
   };
 
-  # Enable CUPS to print documents.
-  services.printing.enable = true;
-
   ######### Enable SDDM, Hyprland ###########
   services.xserver.enable = true;
   services.displayManager.sddm = {

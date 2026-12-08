@@ -72,6 +72,23 @@
   # List services that you want to enable:
   services.tailscale.enable = true;
 
+  # printing
+  services.printing = {
+    enable = true;
+    drivers = with pkgs; [
+      cups-filters
+      cups-browsed
+    ];
+  };
+  # auto detect via network
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    openFirewall = true;
+  };
+  # auto detect via usb
+  services.ipp-usb.enable = true;
+
   nix.optimise.automatic = true;
   nix.gc = {
     automatic = true;
