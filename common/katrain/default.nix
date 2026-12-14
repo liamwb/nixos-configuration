@@ -1,8 +1,9 @@
-# This collection of nix packages builds katrain. The code is taken mostly
-# from the following pull request on nixpkgs:
-# https://github.com/NixOS/nixpkgs/pull/408590/
-# with the exception of this default.nix, which is slop. I don't know how to build nix
-# packages, so I make no apologies and no guarantees. My thanks to iofq for the PR.
+# Builds katrain (https://github.com/sanderland/katrain). Originally based on
+# https://github.com/NixOS/nixpkgs/pull/408590/ (thanks iofq).
+#
+# katrain requires Python < 3.14 and kivy 2.3.x (SDL2). nixpkgs currently ships
+# a kivy master snapshot that has moved to SDL3 but is built without it (no
+# window provider), so we pin kivy to the 2.3.2 release here.
 {
   config,
   pkgs,
@@ -11,37 +12,73 @@
 }:
 
 let
-  # Build a custom Python 3 package set with our additions
-  customPython = pkgs.python3.override {
+  customPython = pkgs.python313.override {
+    self = customPython;
     packageOverrides = pself: psuper: {
-      asyncgui = pself.callPackage ./asyncgui.nix { };
-      asynckivy = pself.callPackage ./asynckivy.nix { };
-      ffpyplayer = pself.callPackage ./ffpyplayer.nix { };
-      kivymd = pself.callPackage ./kivymd.nix { };
+      pysgf = pself.callPackage ./pysgf.nix { };
+
+      kivy = psuper.kivy.overridePythonAttrs (old: {
+        version = "2.3.2";
+        src = pkgs.fetchFromGitHub {
+          owner = "kivy";
+          repo = "kivy";
+          tag = "2.3.2";
+          hash = "sha256-NUgKBUABQg1UUZgdRnaLwkVVVuPkIcuVzYsAORLID0M=";
+        };
+        # kivy 2.3.2 needs cython <= 3.0.11; newer cython fails to compile it.
+        build-system = [
+          pself.setuptools
+          (pself.cython.overridePythonAttrs {
+            version = "3.0.11";
+            src = pkgs.fetchFromGitHub {
+              owner = "cython";
+              repo = "cython";
+              tag = "3.0.11";
+              hash = "sha256-ZyDNv95eS9YrVHIh5C/Xq8OvfX1cnI3f9GjA+OfaONA=";
+            };
+          })
+        ];
+        # The nixpkgs postPatch targets the master snapshot's pyproject.toml.
+        postPatch = ''
+          substituteInPlace pyproject.toml \
+            --replace-fail "setuptools~=69.2.0" "setuptools" \
+            --replace-fail "wheel~=0.44.0" "wheel" \
+            --replace-fail "packaging>=24.0,<26" "packaging" \
+            --replace-fail "cython>=0.29.1,<=3.0.11" "cython"
+          substituteInPlace kivy/lib/mtdev.py \
+            --replace-fail "LoadLibrary('libmtdev.so.1')" "LoadLibrary('${lib.getLib pkgs.mtdev}/lib/libmtdev.so.1')"
+        '';
+      });
     };
   };
 
-  # Build katrain using this custom Python (which now has .pkgs.kivymd)
-  katrain = customPython.pkgs.callPackage ./package.nix {
-    python = customPython;
-  };
+  katrain = customPython.pkgs.callPackage ./package.nix { };
+
+  # katrain >= 1.19 bundles a transformer model that needs KataGo >= 1.17.1;
+  # nixpkgs currently has 1.16.5.
+  katago = pkgs.katagoCPU.overrideAttrs (old: rec {
+    version = "1.18.2";
+    src = pkgs.fetchFromGitHub {
+      owner = "lightvector";
+      repo = "katago";
+      tag = "v${version}";
+      hash = "sha256-Zotrh4bnMvQkTRfGznxj8VYTZ9qjBVDwrJ/1XF6olIE=";
+    };
+  });
 
   # Overlay to make katrain available as pkgs.katrain (for the module)
   katrainOverlay = self: super: { katrain = katrain; };
-
-  katrainModule = import ./module.nix;
 in
 {
-  imports = [ katrainModule ];
+  imports = [ ./module.nix ];
   nixpkgs.overlays = [ katrainOverlay ];
 
-  # Default configuration – adjust as needed
   programs.katrain = {
     enable = true;
     withWlClipboard = true; # or withXClip for X11
     katago = {
       enable = true;
-      package = pkgs.katagoCPU;
+      package = katago;
     };
   };
 }

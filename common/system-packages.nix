@@ -45,6 +45,7 @@
     evince # for thumbnails in nautilus
 
     mathematica
+    claude-code
   ];
 
   # option for devenv
