@@ -43,14 +43,23 @@
         name = "TextEdit Handler";
         exec = "handle-textedit %U";
         categories = [ "Application" ];
-        mimeType = [ "x-textedit-handlet/textedit" ];
+        mimeType = [ "x-scheme-handler/textedit" ];
       };
     };
 
+    mimeApps.enable = true;
     mimeApps.defaultApplications = {
-      "application/pdf" = [ "zathura.desktop" ];
-      "x-textedit-handlet/textedit" = [ "q" ];
+      "application/pdf" = [ "org.pwmt.zathura.desktop" ];
+      "x-scheme-handler/textedit" = [ "handle-textedit.desktop" ];
+      "text/html" = "zen.desktop";
+      "application/xhtml+xml" = "zen.desktop";
+      "x-scheme-handler/http" = "zen.desktop";
+      "x-scheme-handler/https" = "zen.desktop";
+      "x-scheme-handler/about" = "zen.desktop";
+      "x-scheme-handler/unknown" = "zen.desktop";
     };
+    # Firefox wrote its own ~/.config/mimeapps.list; let home-manager replace it
+    configFile."mimeapps.list".force = true;
   };
 
   home.sessionVariables = {
