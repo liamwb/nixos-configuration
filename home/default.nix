@@ -123,7 +123,7 @@
 
     bottom # perfomance info
     btop # perfomance info
-    nvtopPackages.full # gpu utilisation info
+    nvtop # gpu utilisation info
 
     smassh # monkeytype tui
     libreoffice-qt # libreoffice that doesn't look like shite
