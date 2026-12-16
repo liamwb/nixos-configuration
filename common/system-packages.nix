@@ -3,7 +3,6 @@
 
   environment.systemPackages = with pkgs; [
     wget
-    libsmbios
     clinfo # something about openCL / gpus
     libsmbios # dell fan control
     tree
@@ -38,7 +37,6 @@
     ripgrep
     luajitPackages.luarocks
     lua
-    cargo
     go
     kdePackages.okular
     nautilus

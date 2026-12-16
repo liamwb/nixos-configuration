@@ -10,7 +10,7 @@
     plugins.vimtex = {
       enable = true;
 
-      texlivePackage = pkgs.texlive.combined.scheme-full;
+      texlivePackage = pkgs.texliveFull;
       settings = {
         matchparen_enabled = 0; # vimtex built in pathenthesis matchin is very slow
 

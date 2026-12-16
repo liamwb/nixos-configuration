@@ -147,7 +147,6 @@
     hyprland
     hyprpaper
     hypridle
-    hyprlock
     hyprcursor
     waybar
     rofi # up launcher

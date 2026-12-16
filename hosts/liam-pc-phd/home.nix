@@ -33,10 +33,6 @@
     claude-code
   ];
 
-  nixpkgs.config = {
-    allowUnfree = true;
-  };
-
   # set the font size and shell for foot (per-host because I want different font sizes on different hosts)
   xdg.configFile."foot/foot.ini".text = ''
     # -*- conf -*-
@@ -52,32 +48,13 @@
     polarity = "dark";
   };
 
-  wayland.windowManager.hyprland.settings = {
-    # the version of hyprland in apt for ubuntu does not support the decoration:shadow option
-    decoration = lib.mkForce { };
-
-    monitor = [
-      "DP-6,1920x1080@60,1920x0,1"
-      "DP-8,1920x1080@60,0x0,1"
-      " , preferred, auto, 1" # add other monitors to the right at default res
-    ];
-
-    env = [
-      "PATH,/nix/var/nix/profiles/default/bin:/home/phduser/.nix-profile/bin:$PATH"
-    ];
-  };
-
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
   # plain files is through 'home.file'.
 
-  home.sessionVariables = {
-    # EDITOR = "emacs";
+  nixpkgs.config = {
+    allowUnfree = true;
+    permittedInsecurePackages = [
+      "firefox-esr-140-bin-unwrapped-140.17.0esr"
+    ];
   };
-
-  # Let Home Manager install and manage itself.
-  programs.home-manager.enable = true;
-
-  nixpkgs.config.permittedInsecurePackages = [
-    "firefox-esr-140-bin-unwrapped-140.17.0esr"
-  ];
 }

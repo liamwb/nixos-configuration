@@ -13,6 +13,8 @@
     stylix.url = "github:nix-community/stylix";
     stylix.inputs.nixpkgs.follows = "nixpkgs";
 
+    # TODO: base16 appears unused (nothing reads config.scheme / config.lib.base16; stylix
+    # themes everything). Removing it + the 3 base16.nixosModule lines gave identical drvs.
     base16.url = "github:SenchoPens/base16.nix";
 
     # optional, but recommended if you closely follow NixOS unstable so it shares

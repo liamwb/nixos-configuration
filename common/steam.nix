@@ -18,8 +18,7 @@
   # settings this environment variable means we can install proton simply with `protonup`
 
   environment.sessionVariables = {
-    STEAM_EXTRA_COMPAT_TOOLS_PATHS = 
-      "/home/liamwb/.steam/root/compatibilitytoolds.d";
+    STEAM_EXTRA_COMPAT_TOOLS_PATHS = "$HOME/.steam/root/compatibilitytools.d";
   };
 
 }

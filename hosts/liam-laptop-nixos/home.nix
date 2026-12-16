@@ -5,21 +5,8 @@
     ./../../home/default.nix
   ];
 
-  home.packages = with pkgs; [
-    steam
-  ];
-  
-  wayland.windowManager.hyprland.settings = {
-    monitor =[
-    "eDP-1,3840x2160@60,0x0,2"
-    " , preferred, auto, 1"  # add other monitors to the right at default res
-    ];
-
-    env = [
-      "QT_AUTO_SCREEN_SCALE_FACTOR = 2"
-      "GDK_SCALE,2"
-    ];  # 2x scaling for 4k laptop
-  };
+  # monitor config for hyprland
+  home.file.".config/hypr/monitors.lua".source = ./lua/monitors.lua;
 
   stylix = {
     targets = {

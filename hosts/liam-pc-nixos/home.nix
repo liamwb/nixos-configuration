@@ -6,29 +6,11 @@
   ];
 
   home.packages = with pkgs; [
-    steam
     chromium
   ];
 
-  wayland.windowManager.hyprland = {
-    settings = {
-      monitor = [
-        "DP-3, 1920x1080@60, 0x0, 1"
-        "DP-1, 1920x1080@165, 1920x0, 1"
-      ];
-
-      # this doesn't work for some reason so we use extraConfig
-      # input = {
-      #   sensitivity = -1;
-      # };
-    };
-    extraConfig = ''
-      device {
-        name=tt-esports-iris-optical-rgb
-        sensitivity=-0.8
-        }
-    '';
-  };
+  # monitor (and mouse) config for hyprland
+  home.file.".config/hypr/monitors.lua".source = ./lua/monitors.lua;
 
   stylix = {
     targets = {
@@ -42,7 +24,7 @@
     settings = {
       preload = [ "${pc-background}" ];
       wallpaper = [
-        "DP-2,${pc-background}"
+        "DP-2,${pc-background}" # TODO: monitors.lua uses DP-1, not DP-2 — check which is correct
         "DP-3,${pc-background}"
       ];
     };
