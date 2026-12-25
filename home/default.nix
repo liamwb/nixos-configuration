@@ -57,6 +57,16 @@
       "x-scheme-handler/https" = "zen.desktop";
       "x-scheme-handler/about" = "zen.desktop";
       "x-scheme-handler/unknown" = "zen.desktop";
+      "image/png" = "qimgv.desktop";
+      "image/jpeg" = "qimgv.desktop";
+      "image/gif" = "qimgv.desktop";
+      "image/webp" = "qimgv.desktop";
+      "image/bmp" = "qimgv.desktop";
+      "image/tiff" = "qimgv.desktop";
+      "image/svg+xml" = "qimgv.desktop";
+      "image/avif" = "qimgv.desktop";
+      "image/heif" = "qimgv.desktop";
+      "image/x-icon" = "qimgv.desktop";
     };
     # Firefox wrote its own ~/.config/mimeapps.list; let home-manager replace it
     configFile."mimeapps.list".force = true;
