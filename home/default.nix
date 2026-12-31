@@ -87,11 +87,9 @@
     firefox
     # chromium  # I don't want this on the phd machine because ubuntu sucks
     zotero
-    # sage
     pear-desktop # youtube music
     vscode
     ookla-speedtest # cli speedtest
-    packet # quick share client
     fish # friendly shell
     starship # terminal customisation
     foot # terminal emulator

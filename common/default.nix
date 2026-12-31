@@ -8,6 +8,7 @@
     ./system-packages.nix
     ./steam.nix
     ./katrain
+    ./zotero
   ];
 
   nix.settings.experimental-features = [

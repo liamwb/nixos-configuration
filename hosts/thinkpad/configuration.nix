@@ -127,10 +127,8 @@
   # firmware upgrades
   services.fwupd.enable = true;
 
-  # enable automated garbage collection
-
   # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
+  services.openssh.enable = true;
 
   # Fix git freezing the system
   # programs.ssh = {
@@ -138,11 +136,19 @@
   #   askPassword = "${pkgs.lxqt.lxqt-openssh-askpass}/bin/lxqt-openssh-askpass";
   # };
   #
+
   # Open ports in the firewall.
   networking.firewall.allowedTCPPorts = [ 22 ];
   # networking.firewall.allowedUDPPorts = [ 29999 ];
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
+
+  # stop nixos-rebuild from bricking my whole computer
+  nix.settings = {
+    max-jobs = 3;
+    cores = 2;
+    # max consumed cores = 6 < 8  :)  see https://releases.nixos.org/nix/nix-2.22.3/manual/advanced-topics/cores-vs-jobs.html
+  };
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions

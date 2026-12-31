@@ -7,7 +7,6 @@
     libsmbios # dell fan control
     tree
     gparted
-    devenv
     nix-search-cli
     openssl
 
@@ -46,8 +45,4 @@
     claude-code
   ];
 
-  # option for devenv
-  nix.extraOptions = ''
-    trusted-users = root liamwb
-  '';
 }
